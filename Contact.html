@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Charles Ostman - Space Odyssey</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+    <header class="header">
+        <nav class="nav1">
+            <div class="logo">
+                <a href="index.html"><img src="images/logo.png"> </a>
+            </div>
+            <div class="right_nav1">
+                    <button id="tab-favorites" class="tab-btn" >
+            <i class="fas fa-star"></i>  (<span id="favorites-count">0</span>)
+        </button>
+                <div class="notificationn">
+                    <a href="Apropos.html" class="notificationn-icon">
+                        <i class="fas fa-bell"></i>
+                    </a>
+                </div>
+                <div class="userimage">
+                    <img src="https://i.pravatar.cc/40" alt="User Avatar" class="user-avatar">
+                </div>
+
+            </div>
+        </nav>
+        <nav class="nav2">
+            <div class="social-icons">
+                <a href="https://www.instagram.com/spacex"><i class="fab fa-instagram"></i></a>
+                <a href="https://x.com/spacex"><i class="fab fa-twitter"></i></a>
+                <a href="https://www.behance.net/search/projects/space%20"><i class="fab fa-behance"></i></a>
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="index.html">HOME</a></li>
+                    <li><a href="Planètes.html">PLANETES</a></li>
+                    <li><a href="Missions.html">MISSIONS</a></li>
+                    <li><a href="Apropos.html">A PROPOS</a></li>
+                    <li> <a href="Contact.html" class="btn-contact">Contact Us</a>
+                    </li>
+                </ul>
+            </nav>
+        </nav>
+    </header>
+    <main>
+        <section class="section">
+            <div class="cardscontact">
+                <div class="cardcontact">
+                    <div> <h2>Contact Us</h2>
+                    <h3>Say something to start a live chat!</h3>
+                </div>
+                    <div class="info">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                            <h3>+1012 3456 789</h3>
+                        </div>
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                            <h3>demo@gmail.com</h3>
+                        </div>
+                    </div>
+                    <div class="iconscontactsm">
+                        <div class="contact-iconsm">
+                            <a href src="https://x.com/spacex">
+                                <i class="fa-brands fa-twitter"></i>
+                            </a>
+                        </div>
+                        <div class="contact-iconsm">
+                            <a href src="https://www.instagram.com/spacex/#">
+                                <i class="fa-brands fa-instagram"></i>
+                            </a>
+                        </div>
+                        <div class="contact-iconsm">
+                            <a href src="https://www.linkedin.com/company/spacex">
+                                <i class="fa-brands fa-linkedin"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            <div class="cardcontact2">
+                 <form class="contact-form"  id="contact-form">
+                        <div class="form-r">
+                            <div class="form">
+                                <label for="first-name">First Name</label>
+                                <input type="text" id="first-name" name="first-name" required>
+                                    <small class="error-message"></small>
+                            </div>
+                            <div class="form">
+                                <label for="last-name">Last Name</label>
+                                <input type="text" id="last-name" name="last-name" required>
+                                    <small class="error-message"></small>
+                            </div>
+                        </div>
+                        <div class="form-r">
+                            <div class="form">
+                                <label for="email">Email</label>
+                                <input type="email" id="email" name="email" required>
+                                    <small class="error-message"></small>
+                            </div>
+                            <div class="form">
+                                <label for="phone">Phone Number</label>
+                                <input type="tel" id="phone" name="phone">
+                                    <small class="error-message"></small>
+                            </div>
+                        </div>
+                        <div class="form-r">
+                            <label>Select Subject?</label>
+                            <div class="options">
+                                <label><input type="radio" name="subject" checked> General Inquiry</label>
+                                <label><input type="radio" name="subject"> General Inquiry</label>
+                                <label><input type="radio" name="subject"> General Inquiry</label>
+                                <label><input type="radio" name="subject"> General Inquiry</label>
+                            </div>
+                          <small class="error-message"></small>
+                        </div>
+                        <div class="form-r form">
+                            <label for="message">Message</label>
+                            <textarea id="message" name="message" rows="4" placeholder="Write your message.."
+                                required></textarea>
+                         <small class="error-message"></small>
+                        </div>
+                        <button type="submit" class="btn">Send Message</button>
+                    </form>
+                </div>         
+            </div>
+        </section>
+
+
+
+        <script>
+            const sections = document.querySelectorAll('.section');
+            const observer = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) entry.target.classList.add('visible');
+                });
+            }, { threshold: 0.2 });
+            sections.forEach(sec => observer.observe(sec));
+        </script>
+    </main>
+      <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4 class="footer-head">Legal</h4>
+                    <ul class="footer-list">
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Cookies</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4 class="footer-head">Information</h4>
+                    <ul class="footer-list">
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Support</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4 class="footer-head">Company</h4>
+                    <ul class="footer-list">
+                        <li><a href="#">About us</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Contact us</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4 class="footer-head">Subscribe</h4>
+                    <form class="footer-form" >
+                        <input class="footer-input" type="email" name="email" placeholder="Email address">
+                    </form>
+                </div>
+            </div>
+
+            <div class="footer-line"></div>
+
+            <div class="footer-bottom">
+                <div class="footer-brand">
+                    <img class="brand-img" src="images/logo.png" alt="Brand">
+                    <span class="brand-name">AstroTech Studio</span>
+                </div>
+
+                <div class="footer-links">
+                    <a href="#">Terms</a>
+                    <a href="#">Privacy</a>
+                    <a href="#">Cookies</a>
+                </div>
+
+                <div class="footer-social">
+                    <a href="#" aria-label="LinkedIn" class="s-btn"><span class="s-icon">in</span></a>
+                    <a href="#" aria-label="Facebook" class="s-btn"><span class="s-icon">f</span></a>
+                    <a href="#" aria-label="Twitter" class="s-btn"><span class="s-icon">t</span></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+<script src="javascript.js"></script>
+
+
+</body>
+
+</html>

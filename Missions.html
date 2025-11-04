@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Charles Ostman - Space Odyssey</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+</head>
+
+<body class="bodymission">
+    <header class="header">
+        <nav class="nav1">
+            <div class="logo">
+                <a href="index.html"><img src="images/logo.png"> </a>
+            </div>
+            <div class="right_nav1">
+                    <button id="tab-favorites" class="tab-btn" >
+            <i class="fas fa-star"></i>  (<span id="favorites-count">0</span>)
+        </button>
+                <div class="notificationn">
+                    <a href="Apropos.html" class="notificationn-icon">
+                        <i class="fas fa-bell"></i>
+                    </a>
+                </div>
+                <div class="userimage">
+                    <img src="https://i.pravatar.cc/40" alt="User Avatar" class="user-avatar">
+                </div>
+
+            </div>
+        </nav>
+        <nav class="nav2">
+            <div class="social-icons">
+                <a href="https://www.instagram.com/spacex"><i class="fab fa-instagram"></i></a>
+                <a href="https://x.com/spacex"><i class="fab fa-twitter"></i></a>
+                <a href="https://www.behance.net/search/projects/space%20"><i class="fab fa-behance"></i></a>
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="index.html">HOME</a></li>
+                    <li><a href="Planètes.html">PLANETES</a></li>
+                    <li><a href="Missions.html">MISSIONS</a></li>
+                    <li><a href="Apropos.html">A PROPOS</a></li>
+                    <li> <a href="Contact.html" class="btn-contact">Contact Us</a>
+                    </li>
+                </ul>
+            </nav>
+        </nav>
+    </header>
+<main>
+    <section class="bannermission">
+        <div class="bannermission-content">
+            <h1>À la conquête de l’espace</h1>
+            <p>Découvrez les missions qui ont repoussé les limites de l’humanité et ouvert la voie vers les étoiles.</p>
+        </div>
+    </section>
+
+    <div class="filter-controls">
+  <div class="lin1">  <div class="recherche">
+            <input type="text" id="search-input" placeholder="Rechercher une mission ou un objectif"> 
+            <i class="fas fa-search"></i>
+         </div>
+            <div class="mission-tabs" id="mission-tabs">
+        <button id="tab-all" class="tab-btn active-tab" >Toutes les missions</button>
+           </div></div>
+      
+<div class="filtre">
+    <div class="filter-agence">
+            <select id="agency-filter">
+                <option value="all">Toutes les agences:</option>
+                <option value="NASA">NASA</option>
+                <option value="ESA">ESA</option>
+                <option value="CNSA">CNSA</option>
+                <option value="JAXA">JAXA</option> 
+            </select>
+        </div>
+        <div class="filter-year">
+<select id="year-filter">
+    <option value="">Toutes les anneé:</option>
+    <option value="1969">1969</option>
+    <option value="1977">1977</option>
+    <option value="2004">2004</option>
+    <option value="2011">2011</option>
+    <option value="2011">2018</option>
+    <option value="2011">2021</option>
+    <option value="2011">2022</option>
+</select>
+        </div>
+        <div>
+        <button id="add-mission-btn" class="tab-btn active-tab">Ajouter une mission</button>
+
+        </div>
+    </div>
+    </div> 
+
+  <section id="missions-container" class="missions-container">
+  </section>
+
+<!-- 
+ <section id="add-mission-section" class="add-mission-section">
+        <h3 class="form-title">Ajouter une nouvelle mission spatiale</h3>
+        <form id="add-mission-form">
+            <div class="form-grid">
+                <div class="form">
+                    <label for="mission-name">Nom de mission:</label>
+                    <input type="text" id="mission-name" name="name" class="form-input" required>
+                    <span class="error-message" id="error-mission-name"></span>
+                </div>
+                <div class="form">
+                    <label for="mission-agency">Agence:</label>
+                    <input type="text" id="mission-agency" name="agency" class="form-input" required>
+                    <span class="error-message" id="error-mission-agency"></span>
+                </div>
+                <div class="form" style="grid-column: 1 / -1;">
+                    <label for="mission-objective">Objective:</label>
+                    <input type="text" id="mission-objective" name="objective" class="form-input" required>
+                    <span class="error-message" id="error-mission-objective"></span>
+                </div>
+                <div class="form">
+                    <label for="mission-launchDate">Date de lancement (YYYY-MM-DD):</label>
+                    <input type="date" id="mission-launchDate" name="launchDate" class="form-input" required>
+                    <span class="error-message" id="error-mission-launchDate"></span>
+                </div>
+                <div class="form">
+                    <label for="mission-image">Lien de l'image (URL):</label>
+                    <input type="url" id="mission-image" name="image" class="form-input" required>
+                    <span class="error-message" id="error-mission-image"></span>
+                </div>
+            </div>
+            <div class="form-submit-center">
+                <button type="submit" class="submit-btn create-btn">Ajouter la mission</button>
+            </div>
+        </form>
+    </section> -->
+
+    <!-- <div id="edit-modal" class="modal-overlay">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h3 class="modal-title">Modifier la mission n° : <span id="edit-mission-id-display"></span></h3>           
+            <form id="edit-mission-form">
+                <input type="hidden" id="edit-mission-id" name="id">
+            <div class="form">
+                <label for="edit-mission-name">Nom de mission:</label>
+                <input type="text" id="edit-mission-name" name="name" class="form-input" required><br>
+             <span class="error-message"></span>
+</div><div class="form">
+                <label for="edit-mission-agency">Agence:</label>
+                <input type="text" id="edit-mission-agency" name="agency" class="form-input" required><br>
+<span class="error-message"></span>
+</div><div class="form">
+                <label for="edit-mission-objective">Objectif:</label>
+                <input type="text" id="edit-mission-objective" name="objective" class="form-input" required><br>
+<span class="error-message"></span>
+</div><div class="form">
+                <label for="edit-mission-launchDate">Date de lancement (YYYY-MM-DD):</label>
+                <input type="date" id="edit-mission-launchDate" name="launchDate" class="form-input" required><br>
+<span class="error-message"></span>
+</div><div class="form">
+                <label for="edit-mission-image">Lien de l'image (URL):</label>
+                <input type="url" id="edit-mission-image" name="image" class="form-input" required><br>
+<span class="error-message"></span>
+</div>
+                <button type="submit" class="action-btn update-btn">Enregistrer les modifications</button>
+            </form>
+        </div>
+    </div> -->
+
+<section id="mission-section" class="add-mission-section" style="display:none;">
+    <h3 class="form-title">Gérer les missions spatiales</h3>
+    <form id="mission-form">
+        <input type="hidden" id="mission-id" name="id" value="">
+        <div class="form-grid">
+            <div class="form">
+                <label for="mission-name">Nom de mission:</label>
+                <input type="text" id="mission-name" name="name" class="form-input" required>
+                <span class="error-message"></span>
+            </div>
+            <div class="form">
+                <label for="mission-agency">Agence:</label>
+                <input type="text" id="mission-agency" name="agency" class="form-input" required>
+                <span class="error-message"></span>
+            </div>
+            <div class="form" style="grid-column: 1 / -1;">
+                <label for="mission-objective">Objectif:</label>
+                <input type="text" id="mission-objective" name="objective" class="form-input" required>
+                <span class="error-message"></span>
+            </div>
+            <div class="form">
+                <label for="mission-launchDate">Date de lancement:</label>
+                <input type="date" id="mission-launchDate" name="launchDate" class="form-input" required>
+                <span class="error-message"></span>
+            </div>
+            <div class="form">
+                <label for="mission-image">Lien de l'image (URL):</label>
+                <input type="url" id="mission-image" name="image" class="form-input" required>
+                <span class="error-message"></span>
+            </div>
+        </div>
+        <div class="form-submit-center">
+            <button type="submit" class="submit-btn create-btn">Sauvegarder</button>
+        </div>
+    </form>
+</section>
+<div id="notification" class="notification"></div>
+</main>
+<script src="javascript.js"></script>
+
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4 class="footer-head">Legal</h4>
+                    <ul class="footer-list">
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Cookies</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4 class="footer-head">Information</h4>
+                    <ul class="footer-list">
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Support</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4 class="footer-head">Company</h4>
+                    <ul class="footer-list">
+                        <li><a href="#">About us</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Contact us</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4 class="footer-head">Subscribe</h4>
+                    <form class="footer-form" >
+                        <input class="footer-input" type="email" name="email" placeholder="Email address">
+                    </form>
+                </div>
+            </div>
+
+            <div class="footer-line"></div>
+
+            <div class="footer-bottom">
+                <div class="footer-brand">
+                    <img class="brand-img" src="images/logo.png" alt="Brand">
+                    <span class="brand-name">AstroTech Studio</span>
+                </div>
+
+                <div class="footer-links">
+                    <a href="#">Terms</a>
+                    <a href="#">Privacy</a>
+                    <a href="#">Cookies</a>
+                </div>
+
+                <div class="footer-social">
+                    <a href="#" aria-label="LinkedIn" class="s-btn"><span class="s-icon">in</span></a>
+                    <a href="#" aria-label="Facebook" class="s-btn"><span class="s-icon">f</span></a>
+                    <a href="#" aria-label="Twitter" class="s-btn"><span class="s-icon">t</span></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+
+</html>
