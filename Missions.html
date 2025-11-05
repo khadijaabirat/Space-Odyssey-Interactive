@@ -31,6 +31,15 @@
 
             </div>
         </nav>
+
+
+<div id="favorites-popup" style="display: none;">
+    <div id="favorites-popup-list" >
+        </div>
+</div>
+
+
+
         <nav class="nav2">
             <div class="social-icons">
                 <a href="https://www.instagram.com/spacex"><i class="fab fa-instagram"></i></a>
@@ -83,9 +92,9 @@
     <option value="1977">1977</option>
     <option value="2004">2004</option>
     <option value="2011">2011</option>
-    <option value="2011">2018</option>
-    <option value="2011">2021</option>
-    <option value="2011">2022</option>
+    <option value="2018">2018</option>
+    <option value="2021">2021</option>
+    <option value="2022">2022</option>
 </select>
         </div>
         <div>
@@ -98,76 +107,9 @@
   <section id="missions-container" class="missions-container">
   </section>
 
-<!-- 
- <section id="add-mission-section" class="add-mission-section">
-        <h3 class="form-title">Ajouter une nouvelle mission spatiale</h3>
-        <form id="add-mission-form">
-            <div class="form-grid">
-                <div class="form">
-                    <label for="mission-name">Nom de mission:</label>
-                    <input type="text" id="mission-name" name="name" class="form-input" required>
-                    <span class="error-message" id="error-mission-name"></span>
-                </div>
-                <div class="form">
-                    <label for="mission-agency">Agence:</label>
-                    <input type="text" id="mission-agency" name="agency" class="form-input" required>
-                    <span class="error-message" id="error-mission-agency"></span>
-                </div>
-                <div class="form" style="grid-column: 1 / -1;">
-                    <label for="mission-objective">Objective:</label>
-                    <input type="text" id="mission-objective" name="objective" class="form-input" required>
-                    <span class="error-message" id="error-mission-objective"></span>
-                </div>
-                <div class="form">
-                    <label for="mission-launchDate">Date de lancement (YYYY-MM-DD):</label>
-                    <input type="date" id="mission-launchDate" name="launchDate" class="form-input" required>
-                    <span class="error-message" id="error-mission-launchDate"></span>
-                </div>
-                <div class="form">
-                    <label for="mission-image">Lien de l'image (URL):</label>
-                    <input type="url" id="mission-image" name="image" class="form-input" required>
-                    <span class="error-message" id="error-mission-image"></span>
-                </div>
-            </div>
-            <div class="form-submit-center">
-                <button type="submit" class="submit-btn create-btn">Ajouter la mission</button>
-            </div>
-        </form>
-    </section> -->
 
-    <!-- <div id="edit-modal" class="modal-overlay">
-        <div class="modal-content">
-            <span class="close-btn">&times;</span>
-            <h3 class="modal-title">Modifier la mission n° : <span id="edit-mission-id-display"></span></h3>           
-            <form id="edit-mission-form">
-                <input type="hidden" id="edit-mission-id" name="id">
-            <div class="form">
-                <label for="edit-mission-name">Nom de mission:</label>
-                <input type="text" id="edit-mission-name" name="name" class="form-input" required><br>
-             <span class="error-message"></span>
-</div><div class="form">
-                <label for="edit-mission-agency">Agence:</label>
-                <input type="text" id="edit-mission-agency" name="agency" class="form-input" required><br>
-<span class="error-message"></span>
-</div><div class="form">
-                <label for="edit-mission-objective">Objectif:</label>
-                <input type="text" id="edit-mission-objective" name="objective" class="form-input" required><br>
-<span class="error-message"></span>
-</div><div class="form">
-                <label for="edit-mission-launchDate">Date de lancement (YYYY-MM-DD):</label>
-                <input type="date" id="edit-mission-launchDate" name="launchDate" class="form-input" required><br>
-<span class="error-message"></span>
-</div><div class="form">
-                <label for="edit-mission-image">Lien de l'image (URL):</label>
-                <input type="url" id="edit-mission-image" name="image" class="form-input" required><br>
-<span class="error-message"></span>
-</div>
-                <button type="submit" class="action-btn update-btn">Enregistrer les modifications</button>
-            </form>
-        </div>
-    </div> -->
-
-<section id="mission-section" class="add-mission-section" style="display:none;">
+<section id="mission-section" class="add-mission-section" style="display: none;" >
+<span id="close-mission-modal" class="close-btn">&times;</span>
     <h3 class="form-title">Gérer les missions spatiales</h3>
     <form id="mission-form">
         <input type="hidden" id="mission-id" name="id" value="">

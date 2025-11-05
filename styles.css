@@ -5,7 +5,7 @@
 }
 
 .nav1 {
-
+position: relative;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -46,6 +46,7 @@
 }
 
 .right_nav1 {
+    position: relative;
     display: flex;
     justify-content:flex-end;
     align-items: center;
@@ -588,7 +589,14 @@ a {
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
     width: 300px; 
     overflow: hidden; 
-    transition: transform 0.3s ease;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+  opacity: 1;
+  transform: scale(1);
+}
+.mission-card.hide {
+  opacity: 0;
+  transform: scale(0.95);
+  pointer-events: none;
 }
 .mission-card:hover {
     transform: translateY(-5px); 
@@ -677,7 +685,37 @@ background-color: #a7743a;
     gap: 10px;
     align-items: center; 
 }
+#mission-section {
+position: fixed; 
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    z-index: 2000; 
+    display: none; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-y: auto;
+}
 
+#mission-section form {
+    background-color: #f9f9f9; 
+    margin: 20px;
+    padding: 30px;
+    border-radius: 10px;
+    max-width: 800px;
+    width: 90%;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    position: relative; 
+}
+.add-mission-section {
+    margin: 0; 
+    padding: 0;
+    border: none;
+    background-color: transparent;
+}
 .favorite-btn {
     background: none;
     border: none;
@@ -785,7 +823,81 @@ background-color: #a7743a;
 
 
 
+#favorites-popup {
+    position: absolute; 
+    top: 60px; 
+    right: 20px; 
+    width: 300px;
+    max-height: 400px;
+    overflow-y: auto;
+    background-color: #3e3e3e;
+    border-radius: 8px;
+    padding: 10px;
+    z-index: 999;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+}
 
+.mini-mission-card {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 8px;
+    margin-bottom: 8px;
+    background-color: #000000; 
+    border-radius: 4px;
+    transition: background-color 0.2s;
+    position: relative;
+}
+.mini-mission-card img{
+    width: 90px;
+    height: 90px;
+}
+
+.mini-mission-card:hover {
+    background-color: #626262; 
+}
+
+.mini-mission-details {
+    flex-grow: 1;
+    width: 100px;
+}
+
+.mini-mission-details h4 {
+    margin: 0;
+    font-size: 14px;
+    color: #fefefe; 
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.mini-mission-details p {
+    margin: 0;
+    font-size: 11px;
+    color: #ccc;
+}
+
+.mini-mission-close {
+    cursor: pointer;
+    font-weight: bold;
+    color: #e53935; 
+    font-size: 18px;
+    padding: 0 5px;
+    line-height: 1; 
+    transition: color 0.2s;
+}
+
+.mini-mission-close:hover {
+    color: #b71c1c;
+}
+
+
+.no-favorites {
+    text-align: center;
+    color: #999;
+    padding: 15px;
+    font-style: italic;
+}
 
 
 
@@ -1138,27 +1250,51 @@ input, textarea {
   font-size: 14px;
 } 
 
-
-
-input.is-invalid, textarea.is-invalid {
-    border: 2px solid red !important;
-    background-color: #ffe6e6;
-    padding: 8px;
-}
-input.is-valid, textarea.is-valid {
-    border: 2px solid green !important;
-    background-color: #e6ffe6;
-    padding: 8px; 
+input.valid, textarea.valid {
+  border: 2px solid #4CAF50;
+  box-shadow: 0 0 5px #4CAF50;
 }
 
-
+input.invalid, textarea.invalid {
+  border: 2px solid #F44336;
+  box-shadow: 0 0 5px #F44336;
+}
 
 .error-message {
-    color: red;
-    font-size: 0.85em;
-    margin-top: 5px;
-    display: none; 
+  color: #F44336;
+  font-size: 0.85em;
+  margin-top: 4px;
+  display: block;
+  transition: opacity 0.3s ease;
 }
+
+
+
+.favorites-popup {
+    display: none; 
+    position: fixed; 
+    top: 50px; 
+    right: 20px; 
+    overflow-y: auto;
+    background: white; 
+    border: 1px solid #ccc; 
+    box-shadow: 0 0 10px rgba(0,0,0,0.3);
+    z-index: 1000;
+    border-radius: 8px;
+}
+#favorites-popup-list{
+    
+}
+.favorites-popup-content {
+    padding: 10px;
+}
+
+.favorites-popup .close {
+    float: right;
+    cursor: pointer;
+    font-size: 20px;
+}
+
 
 
 
